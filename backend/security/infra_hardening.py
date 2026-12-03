@@ -59,6 +59,11 @@ class RequestTracingMiddleware(BaseHTTPMiddleware):
                 request.url.path,
                 response.status_code,
                 duration_ms,
+                extra={
+                    "trace_id": req_id,
+                    "step": "http_request",
+                    "latency_ms": round(duration_ms, 2),
+                },
             )
         return response
 
