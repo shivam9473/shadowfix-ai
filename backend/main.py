@@ -72,6 +72,9 @@ from security.infra_hardening import (
 )
 
 from super_admin import SuperAdmin
+from logging_config import configure_logging
+
+configure_logging(default_service="shadowfix-api")
 
 def build_knowledge() -> AstKnowledgeBase:
 
